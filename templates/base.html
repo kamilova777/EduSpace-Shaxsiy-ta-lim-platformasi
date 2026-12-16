@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>{% block title %}EduSpace{% endblock %} — O‘rganish platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark"><i></i><i></i><i></i></span><span>edu<span class="brand-accent">space</span></span></a>
+    <div class="workspace-label">MENING MAYDONIM</div>
+    <nav class="main-nav">
+      <a class="nav-link {% if page == 'overview' %}active{% endif %}" href="{{ url_for('index') }}"><span class="nav-icon">▦</span> Umumiy ko‘rinish</a>
+      <a class="nav-link {% if page == 'courses' %}active{% endif %}" href="{{ url_for('courses_page') }}"><span class="nav-icon">▤</span> Mening kurslarim</a>
+      <a class="nav-link {% if page == 'practice' %}active{% endif %}" href="{{ url_for('practice_page') }}"><span class="nav-icon">✦</span> Test va mashqlar</a>
+      <a class="nav-link {% if page == 'progress' %}active{% endif %}" href="{{ url_for('progress_page') }}"><span class="nav-icon">↗</span> Natijalarim</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-spark">✳</div><strong>Har kuni oz-ozdan!</strong><p>Kichik qadamlar katta natijalarga olib boradi.</p></div>
+      <div class="profile-mini"><span class="avatar">M</span><span class="profile-copy"><strong>Maftuna</strong><small>O‘quvchi</small></span><span class="more">•••</span></div>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuButton">☰</button>
+      <div class="breadcrumb"><span>O‘quv platformasi</span><b>/</b><strong>{% if page == 'overview' %}Umumiy ko‘rinish{% elif page == 'courses' %}Mening kurslarim{% elif page == 'practice' %}Test va mashqlar{% else %}Natijalarim{% endif %}</strong></div>
+      <div class="top-actions"><button class="icon-button" id="themeButton">☼</button><span class="top-avatar">M</span></div>
+    </header>
+    {% block content %}{% endblock %}
+    <footer class="footer"><span>© 2026 EduSpace</span><span>Bilim — eng yaxshi sarmoya <b>✦</b></span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

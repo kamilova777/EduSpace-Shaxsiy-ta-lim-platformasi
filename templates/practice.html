@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Test va mashqlar{% endblock %}
+{% block content %}
+<section class="page active-page"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> BILIMNI MUSTAHKAMLASH</div><h1>Test va mashqlar</h1><p class="muted">Qisqa testlar orqali bilimingizni tekshiring.</p></div></div>
+<div class="practice-layout"><div class="practice-intro"><div class="practice-symbol">✦</div><span class="hero-kicker">BUGUNGI CHALLENGE</span><h2>Bilimingizni<br>sinab ko‘ring.</h2><p>Har bir to‘g‘ri javob sizni maqsadingizga yaqinlashtiradi. Shoshilmang, diqqat bilan tanlang.</p><div class="practice-meta"><span>◷ 3–5 daqiqa</span><span>✧ 5 ta savol</span></div></div>
+<div class="quiz-card">{% if result %}<div class="quiz-result"><div class="result-ring">{{ result.score }}%</div><h3>{% if result.score >= 80 %}Ajoyib natija!{% elif result.score >= 60 %}Yaxshi harakat!{% else %}Mashq qilishda davom eting!{% endif %}</h3><p>{{ result.correct }} ta to‘g‘ri javob / {{ result.total }} ta savol</p><a class="primary-button" href="{{ url_for('practice_page') }}">Qayta topshirish →</a></div>{% else %}
+<div class="quiz-top"><span class="quiz-tag">UMUMIY BILIM</span><span>5 ta savol</span></div><div class="quiz-progress"><span style="width:100%"></span></div>
+<form method="post">{% for q in quiz %}{% set question_index = loop.index0 %}<div class="quiz-question"><h3 class="question-title">{{ loop.index }}. {{ q.question }}</h3><div class="answers">{% for option in q.options %}<label class="answer-option"><input type="radio" name="q{{ question_index }}" value="{{ loop.index0 }}" required> {{ option }}</label>{% endfor %}</div></div>{% endfor %}<button class="primary-button" type="submit">Natijani hisoblash <span>→</span></button></form>
+{% endif %}</div></div></section>
+{% endblock %}

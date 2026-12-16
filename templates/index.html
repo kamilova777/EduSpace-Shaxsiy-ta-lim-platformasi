@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Umumiy ko‘rinish{% endblock %}
+{% block content %}
+<section class="page active-page">
+  <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> BILIM OLISH VAQTI</div><h1>Salom, Maftuna <span class="wave">✦</span></h1><p class="muted intro">Bugun ham bilim sari yana bir qadam tashlaymiz.</p></div><div class="date-pill">◷ &nbsp;{{ now_label }}</div></div>
+  <div class="hero-card"><div class="hero-content"><div class="hero-kicker">BUGUNGI MAQSAD</div><h2>O‘rganishda davom et.<br><em>Natija albatta bo‘ladi.</em></h2><p>Bugun kamida bitta darsni yakunlang va o‘z maqsadingizga yaqinlashing.</p><a class="primary-button" href="{{ url_for('courses_page') }}">Darslarni ko‘rish <span>→</span></a></div><div class="hero-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-card"><span class="art-card-top">EDU</span><div class="art-book"><i></i><i></i><i></i></div><strong>Learn<br>something<br>new.</strong></div><div class="art-star star-one">✦</div><div class="art-star star-two">✧</div></div></div>
+  <div class="section-heading"><div><h2>O‘qish statistikasi</h2><p class="muted">O‘z rivojlanishingizni kuzatib boring.</p></div><a class="text-button" href="{{ url_for('progress_page') }}">Batafsil →</a></div>
+  <div class="stats-grid">
+    <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">▤</span><span class="stat-trend">Faollik</span></div><strong>{{ stats.courses }}</strong><span class="stat-label">Mavjud kurslar</span><div class="stat-foot">Bilim olish uchun imkoniyat</div></article>
+    <article class="stat-card"><div class="stat-top"><span class="stat-icon mint">✓</span><span class="stat-trend">Davom eting</span></div><strong>{{ stats.lessons }}</strong><span class="stat-label">Tugallangan darslar</span><div class="stat-foot">Har bir dars — yutuq</div></article>
+    <article class="stat-card"><div class="stat-top"><span class="stat-icon peach">◷</span><span class="stat-trend">Shaxsiy natija</span></div><strong>{{ stats.minutes }} <small>daq</small></strong><span class="stat-label">O‘rganish vaqti</span><div class="stat-foot">Platformadagi mashg‘ulotlar</div></article>
+    <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✧</span><span class="stat-trend">Ajoyib!</span></div><strong>{{ stats.score }}%</strong><span class="stat-label">Test natijasi</span><div class="stat-foot">Testlaringiz o‘rtacha bali</div></article>
+  </div>
+  <div class="content-grid">
+    <section class="panel"><div class="panel-heading"><div><h2>Davom ettirish</h2><p class="muted">Siz uchun tanlangan kurslar</p></div><a class="round-arrow" href="{{ url_for('courses_page') }}">→</a></div>
+      <div class="course-list">{% for course in courses %}<div class="mini-course"><span class="course-icon {{ course.theme }}">{{ course.icon }}</span><div class="mini-course-copy"><strong>{{ course.title }}</strong><small>{{ progress.completed.get(course.id, [])|length }} / {{ course.lessons|length }} dars yakunlandi</small></div><a class="mini-course-action" href="{{ url_for('lesson_page', course_id=course.id, lesson_index=0) }}">Ochish</a></div>{% endfor %}</div>
+    </section>
+    <section class="panel"><div class="panel-heading"><div><h2>Haftalik faollik</h2><p class="muted">O‘qish odatingiz</p></div><span class="week-label">Bu hafta</span></div><div class="chart-bars">{% for day,height in [('Du',38),('Se',72),('Cho',48),('Pay',88),('Ju',56),('Sha',28),('Ya',18)] %}<div class="bar-column"><span class="bar {% if day == 'Pay' %}current{% endif %}" style="height:{{ height }}%"></span><small>{{ day }}</small></div>{% endfor %}</div><div class="chart-caption"><span><i class="legend-dot"></i> O‘rganish faolligi</span><strong>Davom eting!</strong></div></section>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Natijalarim{% endblock %}
+{% block content %}
+<section class="page active-page"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> SIZNING RIVOJLANISHINGIZ</div><h1>Natijalarim</h1><p class="muted">Barcha yutuqlaringiz bir joyda.</p></div></div>
+<div class="progress-summary"><div class="progress-main"><span class="hero-kicker">UMUMIY O‘ZLASHTIRISH</span><strong>{{ stats.overall }}%</strong><p>Har bir yakunlangan dars sizning rivojlanishingizni ko‘rsatadi.</p><div class="big-progress"><span style="width:{{ stats.overall }}%"></span></div></div><div class="progress-badge"><div>✧</div><strong>Bilim izlovchi</strong><span>Har kuni yangi imkoniyat</span></div></div>
+<div class="section-heading"><div><h2>Kurslar bo‘yicha natija</h2><p class="muted">Darslar yakunlanishi</p></div></div>
+<div class="panel progress-course-list">{% for course in courses %}{% set done = progress.completed.get(course.id, [])|length %}{% set percent = (done / course.lessons|length * 100)|round|int %}<div class="progress-course-row"><div class="progress-course-name"><span class="course-icon {{ course.theme }}">{{ course.icon }}</span><span>{{ course.title }}</span></div><div class="progress-track"><span style="width:{{ percent }}%"></span></div><span>{{ percent }}%</span></div>{% endfor %}</div>
+<div class="section-heading"><div><h2>So‘nggi yutuqlar</h2><p class="muted">Siz bajargan ishlar</p></div></div>
+<div class="panel achievements">{% if stats.lessons > 0 %}<div class="achievement"><span class="achievement-icon">✓</span><div><strong>Darslar yakunlandi</strong><small>{{ stats.lessons }} ta darsni bajardingiz</small></div></div>{% else %}<div class="achievement"><span class="achievement-icon">◎</span><div><strong>Boshlashga tayyormisiz?</strong><small>Birinchi darsingizni yakunlang</small></div></div>{% endif %}{% if progress.quiz_scores %}<div class="achievement"><span class="achievement-icon">★</span><div><strong>Bilim sinovi</strong><small>{{ progress.quiz_scores|length }} ta test topshirildi</small></div></div>{% endif %}</div>
+<form method="post" action="{{ url_for('reset_progress') }}" class="reset-form" onsubmit="return confirm('Barcha natijalarni tozalashni xohlaysizmi?')"><button class="secondary-button" type="submit">Natijalarni tozalash</button></form>
+</section>
+{% endblock %}

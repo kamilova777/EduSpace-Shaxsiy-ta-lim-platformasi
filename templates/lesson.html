@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<section class="page active-page"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> {{ course.title|upper }}</div><h1>{{ lesson_index + 1 }}-dars: {{ lesson.title }}</h1><p class="muted">{{ lesson.description }}</p></div></div>
+<div class="panel lesson-content"><div class="modal-icon">{{ course.icon }}</div><h2>Dars mavzulari</h2><ul class="topic-list">{% for topic in lesson.topics %}<li>{{ topic }}</li>{% endfor %}</ul>
+{% if done %}<div class="success-note">✓ Bu dars avval yakunlangan.</div>{% endif %}
+<form method="post" action="{{ url_for('complete_lesson', course_id=course.id, lesson_index=lesson_index) }}"><button class="primary-button" type="submit">{% if done %}Keyingi bosqichga o‘tish{% else %}Darsni tugatdim{% endif %} <span>✓</span></button></form>
+<a class="back-link" href="{{ url_for('courses_page') }}">← Kurslarga qaytish</a></div></section>
+{% endblock %}
